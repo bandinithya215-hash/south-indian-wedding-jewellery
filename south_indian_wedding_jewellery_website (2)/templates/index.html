@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Swarna — South Indian Bridal Jewellery</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#">SWARNA<span>✦</span></a>
+  <nav><a href="#shop">Shop</a><a href="#collections">Collections</a><a href="#about">Our Story</a></nav>
+  <button class="wishlist-toggle" onclick="showWishlist()">♡ Wishlist <b id="wish-count">0</b></button>
+</header>
+<main>
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="eyebrow">TIMELESS SOUTH INDIAN TRADITION</p>
+      <h1>Jewellery for your<br><em>forever moments.</em></h1>
+      <p>Discover temple-inspired treasures, handcrafted details and bridal classics made to celebrate your story.</p>
+      <a class="gold-button" href="#shop">Explore the collection</a>
+    </div>
+    <div class="hero-image"><div class="image-note">THE BRIDAL EDIT <span>✦</span></div></div>
+  </section>
+  <section class="intro" id="collections">
+    <p class="eyebrow">CURATED WITH LOVE</p><h2>Tradition, treasured.</h2>
+    <p>From statement harams to delicate finishing touches, find pieces for every celebration.</p>
+  </section>
+  <section class="shop" id="shop">
+    <div class="section-heading"><div><p class="eyebrow">THE COLLECTION</p><h2>Shop jewellery</h2></div><span>Made for celebrations • Inspired by heritage</span></div>
+    <div class="filters">
+      <button class="filter active" data-category="All">All pieces</button>
+      <button class="filter" data-category="Necklaces">Necklaces</button>
+      <button class="filter" data-category="Earrings">Earrings</button>
+      <button class="filter" data-category="Bangles">Bangles</button>
+      <button class="filter" data-category="Waist Belts">Waist belts</button>
+      <button class="filter" data-category="Accessories">Accessories</button>
+    </div>
+    <div class="product-grid" id="product-grid">
+      {% for p in products %}
+      <article class="product-card" data-category="{{p.category}}">
+        <div class="product-image"><img src="{{p.image}}" alt="{{p.name}}" loading="lazy">
+          <button class="heart" aria-label="Add to wishlist" onclick="toggleWishlist('{{p.id}}')">♡</button>
+        </div>
+        <div class="product-info"><div><h3>{{p.name}}</h3><p>{{p.category}}</p></div><strong>₹{{"{:,}".format(p.price)}}</strong></div>
+        <button class="add-button" onclick="addToBag('{{p.id}}')">Add to bag</button>
+      </article>
+      {% endfor %}
+    </div>
+  </section>
+  <section class="banner" id="about"><p class="eyebrow">A CELEBRATION OF HERITAGE</p><h2>Every heirloom begins<br>with a beautiful story.</h2><p>Explore jewellery inspired by the artistry of South India.</p></section>
+</main>
+<footer><a class="brand" href="#">SWARNA<span>✦</span></a><p>Crafted for moments that become memories.</p><small>Demo storefront • Product images are illustrative</small></footer>
+<div class="toast" id="toast"></div>
+<div class="drawer-backdrop" id="backdrop" onclick="closeWishlist()"></div>
+<aside class="drawer" id="drawer"><div class="drawer-head"><h2>Your wishlist</h2><button onclick="closeWishlist()">✕</button></div><div id="wishlist-items"></div></aside>
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body></html>
